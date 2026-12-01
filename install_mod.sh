@@ -334,6 +334,20 @@ if [ -d /www/luci-static/material ]; then
 fi
 chmod 644 /etc/config/luci 2>/dev/null
 
+PHP_BIN=$(command -v php-cgi || command -v php7-cgi || command -v php8-cgi)
+if [ -n "$PHP_BIN" ]; then
+    uci -q delete uhttpd.main.interpreter
+    uci add_list uhttpd.main.interpreter=".php=$PHP_BIN"
+    uci set uhttpd.main.index_page='index.html index.php'
+    uci set uhttpd.main.ubus_prefix='/ubus'
+    uci commit uhttpd
+    echo "Sukses! PHP interpreter aktif: .php=$PHP_BIN"
+else
+    echo "ERROR: Binary php-cgi tidak ditemukan di sistem!"
+fi
+
+
+
 # Ensure core web & RPC services are enabled and clear LuCI caches
 /etc/init.d/rpcd enable 2>/dev/null
 /etc/init.d/uhttpd enable 2>/dev/null

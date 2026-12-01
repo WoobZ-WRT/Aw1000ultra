@@ -42,7 +42,6 @@ if [ -n "$PHP_BIN" ]; then
     uci set uhttpd.main.index_page='index.html index.php'
     uci set uhttpd.main.ubus_prefix='/ubus'
     uci commit uhttpd
-    /etc/init.d/uhttpd restart
     echo "Sukses! PHP interpreter aktif: .php=$PHP_BIN"
 else
     echo "ERROR: Binary php-cgi tidak ditemukan di sistem!"

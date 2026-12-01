@@ -35,19 +35,6 @@ chmod 644 /etc/datausage/config \
 /etc/init.d/datausage start 2>/dev/null
 
 
-PHP_BIN=$(command -v php-cgi || command -v php7-cgi || command -v php8-cgi)
-if [ -n "$PHP_BIN" ]; then
-    uci -q delete uhttpd.main.interpreter
-    uci add_list uhttpd.main.interpreter=".php=$PHP_BIN"
-    uci set uhttpd.main.index_page='index.html index.php'
-    uci set uhttpd.main.ubus_prefix='/ubus'
-    uci commit uhttpd
-    echo "Sukses! PHP interpreter aktif: .php=$PHP_BIN"
-else
-    echo "ERROR: Binary php-cgi tidak ditemukan di sistem!"
-fi
-
-
 # Update version number and flush to flash
 echo "1.5" > /etc/aw1kv2_version
 sync

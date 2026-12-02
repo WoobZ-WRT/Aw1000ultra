@@ -8,7 +8,7 @@ LICENSE_INPUT="$2"
 # ==========================================================
 if [ "$MODE" = "pro" ]; then
     SECRET_SALT="WoobZ_PRO"
-    LICENSE_KEY=$(echo "$LICENSE_INPUT" | tr -d ' \r\n' | tr 'a-f' 'A-F')
+    LICENSE_KEY=$(echo "$LICENSE_INPUT" | tr -d ' \r\n' | tr 'a-z' 'A-Z')
 
     if [ -z "$LICENSE_KEY" ]; then
         echo "ERROR: License Key wajib diisi sebelum menginstal Packet LB PRO!"

@@ -241,8 +241,7 @@ function action_update()
     local local_ver = (fs.readfile("/etc/aw1kv2_version") or "1.5"):gsub("%s+", "")
     local lb_installed = fs.access("/etc/aw1kv2_lb_license") and true or false
     local remote_ver, changelog, error_msg, update_log
-    local url_script = "https://github.com/WoobZ-WRT/Aw1000ultra/releases/latest/download/update.sh"
-
+    local url_script = "https://raw.githubusercontent.com/WoobZ-WRT/Aw1000ultra/main/update.sh"
     local do_action = http.formvalue("do_action")
 
     if do_action == "check" then

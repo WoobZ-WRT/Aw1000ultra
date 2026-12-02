@@ -402,7 +402,7 @@ chmod 644 /etc/datausage/config \
 
 # Update version number and flush to flash
 if [ -f /etc/aw1kv2_lb_license ]; then
-    echo "Load Balance Pro" > /etc/aw1kv2_version
+    echo "1.5.1-LB" > /etc/aw1kv2_version
 else
     echo "1.5.1" > /etc/aw1kv2_version
 fi
